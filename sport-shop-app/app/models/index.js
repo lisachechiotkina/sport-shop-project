@@ -32,7 +32,7 @@ db.stocks = require("./stock.model.js")(sequelize, Sequelize);
 db.customers = require("./customer.model.js")(sequelize, Sequelize);
 db.employees = require("./employee.model.js")(sequelize, Sequelize);
 db.orderItems = require("./order-item.model.js")(sequelize, Sequelize);
-db.priceItems = require("./price-item.model.js")(sequelize, Sequelize);
+db.priceItems = require("./pricelistgoods.model.js")(sequelize, Sequelize);
 db.reservations = require("./reservation.model.js")(sequelize, Sequelize);
 db.orderEvents = require("./order-event.model.js")(sequelize, Sequelize);
 
