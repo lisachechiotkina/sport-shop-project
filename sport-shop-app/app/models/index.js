@@ -9,6 +9,9 @@ const sequelize = new Sequelize(
     host: dbConfig.HOST,
     dialect: dbConfig.dialect,
     port: dbConfig.port,
+    define: {
+      underscored: true
+    },
     pool: {
       max: dbConfig.pool.max,
       min: dbConfig.pool.min,

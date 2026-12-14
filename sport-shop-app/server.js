@@ -13,14 +13,6 @@ app.use(express.urlencoded({ extended: true }));
 
 const db = require("./app/models");
 
-db.sequelize.sync()
-  .then(() => {
-    console.log("Synced db.");
-  })
-  .catch((err) => {
-    console.log("Failed to sync db: " + err.message);
-  });
-
 app.get("/", (req, res) => {
   res.json({ message: "Welcome to sport-shop-app application." });
 });
@@ -28,7 +20,19 @@ app.get("/", (req, res) => {
 require("./app/routes")(app);
 
 const PORT = process.env.NODE_DOCKER_PORT || 8080;
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}.`);
-});
+const migrateSnakeCase = require("./app/migrations/snake-case.js");
+
+migrateSnakeCase(db.sequelize)
+  .then(() => db.sequelize.sync())
+  .then(() => {
+    console.log("Synced db.");
+    app.listen(PORT, () => {
+      console.log(`Server is running on port ${PORT}.`);
+    });
+  })
+  .catch(async (err) => {
+    console.error("Failed to sync db:", err.message);
+    process.exitCode = 1;
+    await db.sequelize.close();
+  });
 
