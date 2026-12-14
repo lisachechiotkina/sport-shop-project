@@ -23,7 +23,6 @@ const db = {};
 db.Sequelize = Sequelize;
 db.sequelize = sequelize;
 
-// Регистрация моделей
 db.goodsGroup = require("./goods-group.model.js")(sequelize, Sequelize);
 db.goods = require("./goods.model.js")(sequelize, Sequelize);
 db.orders = require("./order.model.js")(sequelize, Sequelize);
@@ -37,38 +36,6 @@ db.priceItems = require("./price-item.model.js")(sequelize, Sequelize);
 db.reservations = require("./reservation.model.js")(sequelize, Sequelize);
 db.orderEvents = require("./order-event.model.js")(sequelize, Sequelize);
 
-// Связи между моделями
-function connect(parent, child, key) {
-  parent.hasMany(child, {
-    foreignKey: key,
-    onDelete: "RESTRICT"
-  });
-
-  child.belongsTo(parent, {
-    foreignKey: key,
-    onDelete: "RESTRICT"
-  });
-}
-
-connect(db.goodsGroup, db.goods, "id_category");
-
-connect(db.goods, db.stocks, "id_goods");
-connect(db.warehouses, db.stocks, "id_warehouse");
-
-connect(db.customers, db.orders, "id_customer");
-connect(db.employees, db.orders, "id_employee");
-connect(db.priceLists, db.orders, "id_price_list");
-
-connect(db.orders, db.orderItems, "id_order");
-connect(db.goods, db.orderItems, "id_goods");
-
-connect(db.priceLists, db.priceItems, "id_price_list");
-connect(db.goods, db.priceItems, "id_goods");
-
-connect(db.orderItems, db.reservations, "id_item");
-connect(db.stocks, db.reservations, "id_stock");
-
-connect(db.orders, db.orderEvents, "id_order");
-connect(db.employees, db.orderEvents, "id_employee");
+require("./references.model.js")(db);
 
 module.exports = db;
