@@ -25,7 +25,7 @@ db.sequelize = sequelize;
 
 db.goodsGroup = require("./goods-group.model.js")(sequelize, Sequelize);
 db.goods = require("./goods.model.js")(sequelize, Sequelize);
-db.orders = require("./order.model.js")(sequelize, Sequelize);
+db.orders = require("./purchase.model.js")(sequelize, Sequelize);
 db.priceLists = require("./pricelist.model.js")(sequelize, Sequelize);
 db.warehouses = require("./warehouse.model.js")(sequelize, Sequelize);
 db.stocks = require("./stock.model.js")(sequelize, Sequelize);
