@@ -3,7 +3,7 @@ const mount = require("./resource.routes.js");
 
 module.exports = (app) => {
   require("./goodsgroup.routes.js")(app);
-  mount(app, "goods", controllers.goods);
+  require("./goods.routes.js")(app);
   mount(app, "orders", controllers.orders);
   mount(app, "price-lists", controllers.priceLists);
   mount(app, "warehouses", controllers.warehouses);
