@@ -14,4 +14,5 @@ module.exports = (app) => {
   mount(app, "price-items", controllers.priceItems, ["id_price_list", "id_goods"]);
   mount(app, "reservations", controllers.reservations, ["id_item", "id_stock"]);
   mount(app, "order-events", controllers.orderEvents);
+  require("./additional-queries.routes.js")(app);
 };
