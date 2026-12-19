@@ -2,6 +2,36 @@ const db = require("../models");
 const { QueryTypes } = db.Sequelize;
 const { parseId } = require("./query-parameter.js");
 
+exports.findAllPaged = async (req, res) => {
+  const page = req.query.page === undefined ? 1 : parseId(req.query.page);
+  const size = req.query.size === undefined ? 10 : parseId(req.query.size);
+  if (page === null || size === null) {
+    return res.status(400).json({ message: "page и size должны быть положительными целыми числами." });
+  }
+
+  const offset = (page - 1) * size;
+  if (!Number.isSafeInteger(offset)) {
+    return res.status(400).json({ message: "Смещение страницы превышает допустимый диапазон." });
+  }
+
+  try {
+    const { count, rows } = await db.goods.findAndCountAll({
+      limit: size,
+      offset,
+      order: [["id", "ASC"]]
+    });
+    return res.json({
+      totalItems: count,
+      totalPages: Math.ceil(count / size),
+      currentPage: page,
+      items: rows
+    });
+  } catch (error) {
+    console.error("Не удалось получить страницу товаров:", error);
+    return res.status(500).json({ message: "Не удалось получить страницу товаров." });
+  }
+};
+
 exports.getGoodsGroupName = async (req, res) => {
   const id = parseId(req.params.id);
   if (id === null) {
